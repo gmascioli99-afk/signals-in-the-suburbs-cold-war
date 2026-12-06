@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signals in the Suburbs | Cold War Canada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #FAF9F6;
+      --surface-color: #FFFFFF;
+      --dark-surface: #192b31;
+      --text-main: #202f34;
+      --text-muted: #5a686c;
+      --accent-red: #9E4732;
+      --accent-gold: #9A7B3E;
+      --border-color: #DCD7CD;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      background: var(--bg-color);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav, footer, .hero, .dark-section {
+      background: var(--dark-surface);
+      color: var(--bg-color);
+    }
+
+    nav {
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav strong {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    nav div a {
+      color: var(--bg-color);
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+    }
+
+    nav div a:hover {
+      opacity: 1;
+      color: var(--accent-gold);
+    }
+
+    .hero {
+      padding: 100px 10% 80px 10%;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin: 15px 0 25px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .gold { color: var(--accent-gold); }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 18px;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 24px;
+      background: var(--accent-red);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: background 0.2s ease;
+    }
+
+    .button:hover {
+      background: #823826;
+    }
+
+    section {
+      padding: 80px 10%;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .light-section { background: var(--surface-color); }
+
+    .section-label {
+      color: var(--accent-red);
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 600;
+      margin: 0 0 25px 0;
+      line-height: 1.2;
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      margin: 15px 0 10px 0;
+    }
+
+    .drop-cap {
+      float: left;
+      font-family: var(--font-serif);
+      font-size: 72px;
+      line-height: 0.8;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-bottom: 0;
+      color: var(--accent-red);
+    }
+
+    .big-idea {
+      background: var(--dark-surface);
+      color: white;
+      border-left: 4px solid var(--accent-red);
+      padding: 30px;
+      margin-top: 35px;
+      font-size: 20px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .cards, .comparison {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: var(--surface-color);
+      padding: 30px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .exhibit-img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      padding: 8px;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-color);
+      background: #E8E3D5;
+    }
+
+    figure.photo {
+      margin: 35px 0 0 0;
+      max-width: 760px;
+    }
+
+    figure.photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border-color);
+      background: #E8E3D5;
+    }
+
+    figure.photo figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .dark-section figure.photo figcaption { color: #aab3b0; }
+    .dark-section figure.photo img { border-color: rgba(255,255,255,0.15); }
+
+    .event figure.photo { max-width: 520px; margin-top: 15px; }
+
+    #placeImgWrap { display: none; margin: 0 0 18px 0; }
+    #placeImgWrap img { width: 100%; max-height: 320px; object-fit: cover; display: block; border: 1px solid var(--border-color); }
+    #placeImgWrap figcaption { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+    button.exhibit-btn {
+      padding: 10px 16px;
+      border: 1px solid var(--accent-red);
+      background: transparent;
+      color: var(--accent-red);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 20px;
+      transition: all 0.2s ease;
+    }
+
+    button.exhibit-btn:hover {
+      background: var(--accent-red);
+      color: white;
+    }
+
+    .details {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .details.show { display: block; }
+
+    .dark-section p { color: #d0d5d0; }
+
+    .event {
+      border-left: 2px solid var(--accent-gold);
+      padding: 0 0 30px 25px;
+      margin: 25px 0;
+      position: relative;
+    }
+
+    .event::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+
+    .event span {
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .map-box {
+      background: #EFECE4;
+      padding: 40px;
+      border: 1px solid var(--border-color);
+    }
+
+    .map-points {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin: 25px 0;
+    }
+
+    .map-point-item {
+      text-align: center;
+    }
+
+    .map-points button {
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      background: var(--accent-red);
+      border: 2px solid white;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .comparison {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .comparison div {
+      background: var(--surface-color);
+      padding: 35px;
+      border: 1px solid var(--border-color);
+    }
+
+    .quiz-box {
+      background: var(--surface-color);
+      color: var(--text-main);
+      padding: 35px;
+      border: 1px solid var(--border-color);
+      max-width: 700px;
+      margin-top: 25px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      margin: 10px 0;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .quiz-option:hover {
+      background: #E8E3D5;
+    }
+
+    .sources {
+      background: #F2EFE9;
+      font-size: 14px;
+    }
+
+    .sources a { color: var(--accent-red); text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      font-size: 13px;
+      opacity: 0.8;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 750px) {
+      nav { display: block; text-align: center; }
+      nav div { margin-top: 15px; }
+      nav div a { margin: 0 10px; }
+      .cards, .comparison { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 44px; }
+      section { padding: 50px 7%; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <strong>Signals in the Suburbs</strong>
+    <div>
+      <a href="#intro">About</a>
+      <a href="#artifacts">Exhibits</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#map">Map</a>
+      <a href="#debate">Debate</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="section-label">Virtual Exhibition Companion (Cold War Canada)</p>
+    <h1>Signals in<br>the <span class="gold">Suburbs.</span></h1>
+    <p>How radio, television, government publications, and public protest brought the fear of nuclear conflict into Canadian suburban homes.</p>
+    <a class="button" href="#intro">Enter the Exhibition</a>
+  </header>
+
+  <section class="light-section" id="intro">
+    <p class="section-label">01 / Introduction</p>
+    <h2>The Cold War was not just happening overseas.</h2>
+    <p><span class="drop-cap">F</span>or Canadians, the Cold War was much more than a distant political standoff between superpowers. It was an intimate everyday experience shaped by newspapers, radio broadcasts, television news bulletins, and civil defence pamphlets delivered straight to suburban mailboxes.</p>
+    <p>Messages concerning nuclear peril urged citizens to consider preparedness, family safety, and the stark possibility of total catastrophe. Simultaneously, anti-nuclear peace activists contested these official narratives and interrogated government defence alignments.</p>
+    <figure class="photo">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bomb_shelter_NARA_311-M-23-9.jpg?width=1000" alt="A family fallout shelter interior stocked with supplies, 1950s" loading="lazy">
+      <figcaption>A family fallout shelter, mid-1950s. Photo: U.S. National Archives (NARA 311-M-23-9), public domain, via Wikimedia Commons. Similar household shelters were promoted to Canadian families by federal emergency agencies.</figcaption>
+    </figure>
+    <div class="big-idea">During the Cold War, media shaped how Canadians understood the threat of nuclear war, influencing how they prepared for it, questioned it, and experienced it within their homes.</div>
+  </section>
+
+  <section id="artifacts">
+    <p class="section-label">02 / The Virtual Gallery</p>
+    <h2>The Cold War in Your Living Room</h2>
+    <p>Examine three curated archival artefacts demonstrating how communication channels mediated everyday life in the nuclear age.</p>
+
+    <div class="cards">
+      <!-- Artefact 1 -->
+      <div class="card">
+        <div>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/United_States_Fallout_Shelter_Sign.svg?width=600" alt="Civil Defence Shelter Signage" class="exhibit-img" loading="lazy">
+          <p style="font-size:12px; color:var(--text-muted); margin:0;">CAT. NO. 01 (GOVERNMENT PUBLICATION)</p>
+          <h3>Federal Civil Defence Guides</h3>
+          <p>Civil defence literature instructed families on constructing fallout shelters and emergency supply kits.</p>
+        </div>
+        <div>
+          <button class="exhibit-btn" onclick="showDetails('detail1')">View Curatorial Note</button>
+          <div class="details" id="detail1">
+            <p><strong>Artefact:</strong> <em>11 Steps to Survival</em>, published by the federal Emergency Measures Organization (EMO), 1961.</p>
+            <p>This publication made the direct connection between national defence policy and Canadian household preparedness. Federal guides emphasized that survival depended on individual compliance and domestic readiness.</p>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;"><strong>Archival Reference:</strong> Library and Archives Canada (LAC). Federal Civil Defence Records, Emergency Measures Organization (EMO) publications, Record Group RG 29. <em>11 Steps to Survival</em> (1961).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artefact 2 -->
+      <div class="card">
+        <div>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ekco_U245_tube_radio,_UK,_1955.jpg?width=600" alt="Vintage vacuum tube radio receiver, 1950s" class="exhibit-img" loading="lazy">
+          <p style="font-size:12px; color:var(--text-muted); margin:0;">CAT. NO. 02 (BROADCAST MEDIA)</p>
+          <h3>Radio & Television News</h3>
+          <p>Live broadcasts transmitted the immediate panic of international crises directly into living rooms.</p>
+        </div>
+        <div>
+          <button class="exhibit-btn" onclick="showDetails('detail2')">View Curatorial Note</button>
+          <div class="details" id="detail2">
+            <p><strong>Artefact:</strong> Vintage radio technology representing the primary medium through which Canadians received real-time updates during the Cuban Missile Crisis, October 1962.</p>
+            <p>During October 1962, contemporary CBC radio transcripts and Canadian newspaper coverage captured the palpable tension as listeners tuned in for updates on the naval blockade and superpower standoff.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artefact 3 -->
+      <div class="card">
+        <div>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Peace_symbol.svg?width=600" alt="Campaign for Nuclear Disarmament peace symbol, designed by Gerald Holtom, 1958" class="exhibit-img" loading="lazy">
+          <p style="font-size:12px; color:var(--text-muted); margin:0;">CAT. NO. 03 (ACTIVIST ARCHIVE)</p>
+          <h3>Anti-Nuclear Activism</h3>
+          <p>Grassroots peace movements organized public demonstrations to challenge nuclear weapon proliferation.</p>
+        </div>
+        <div>
+          <button class="exhibit-btn" onclick="showDetails('detail3')">View Curatorial Note</button>
+          <div class="details" id="detail3">
+            <p><strong>Artefact:</strong> Voice of Women (VOW) anti-nuclear campaign materials and protest placards, Ottawa, 1961.</p>
+            <p>Canadian women mobilized against nuclear testing and nuclear arms on Canadian soil. Archival records from the Voice of Women demonstrate how grassroots organizers challenged the government's civil defence messaging, arguing that shelters offered false security.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-section" id="timeline">
+    <p class="section-label">03 / Chronology</p>
+    <h2>A Timeline of Nuclear Anxiety</h2>
+    <p>Key historical milestones shaping Canadian Cold War society and media landscapes.</p>
+
+    <div class="event">
+      <span>1949</span>
+      <h3>Soviet Atomic Test</h3>
+      <p>The Soviet Union successfully detonates its first atomic bomb, ending the American nuclear monopoly and escalating global anxiety.</p>
+    </div>
+    <div class="event">
+      <span>1950s</span>
+      <h3>Expansion of Civil Defence</h3>
+      <p>Federal and provincial agencies ramp up public awareness campaigns, distributing survival handbooks across Canadian municipalities.</p>
+    </div>
+    <div class="event">
+      <span>1959–1961</span>
+      <h3>Construction of the Diefenbunker</h3>
+      <p>Canada builds its underground federal continuity-of-government facility in Carp, Ontario, anticipating nuclear attack.</p>
+      <figure class="photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/DSC01325_-_Central_Emergency_Government_Headquarters_(44662769712).jpg?width=1000" alt="The Diefenbunker, Central Emergency Government Headquarters, Carp, Ontario" loading="lazy">
+        <figcaption>The Diefenbunker (Central Emergency Government Headquarters), Carp, Ontario. Photo: Dennis Jarvis, 2018, via Wikimedia Commons.</figcaption>
+      </figure>
+    </div>
+    <div class="event">
+      <span>1962</span>
+      <h3>The Cuban Missile Crisis</h3>
+      <p>A thirteen-day confrontation brings the United States and Soviet Union to the brink of nuclear war, heightening Canadian civilian dread through live broadcast updates.</p>
+    </div>
+    <div class="event">
+      <span>1963</span>
+      <h3>Partial Nuclear Test Ban Treaty</h3>
+      <p>Major powers agree to ban atmospheric, underwater, and outer space nuclear detonations, easing immediate fears.</p>
+    </div>
+  </section>
+
+  <section id="map" class="light-section">
+    <p class="section-label">04 / Spatial History</p>
+    <h2>Canada in the Nuclear Age</h2>
+    <p>Select a location below to explore how Cold War defence planning intersected with different Canadian regions.</p>
+
+    <div class="map-box">
+      <p style="text-align: center; margin-top:0;"><strong>Interactive Station (Select a Region):</strong></p>
+      <div class="map-points">
+        <div class="map-point-item">
+          <button onclick="showPlace('Vancouver, British Columbia', 'As a major Pacific gateway, Vancouver was central to early warning radar networks and civil defence evacuation planning along Canada’s west coast.')" aria-label="Vancouver"></button><br><small>Vancouver</small>
+        </div>
+        <div class="map-point-item">
+          <button onclick="showPlace('Winnipeg, Manitoba', 'Centrally located on the Canadian Prairies, Winnipeg served as a key communications hub and shelter-coordination zone during continental defence exercises.')" aria-label="Winnipeg"></button><br><small>Winnipeg</small>
+        </div>
+        <div class="map-point-item">
+          <button onclick="showPlace('Ottawa & Carp, Ontario', 'The national capital region housed key political institutions alongside the Diefenbunker, serving as the nerve centre for emergency wartime governance.', 'diefenbunker')" aria-label="Ottawa"></button><br><small>Ottawa / Carp</small>
+        </div>
+      </div>
+      <div style="background: white; padding: 25px; border: 1px solid var(--border-color); margin-top: 20px;">
+        <figure id="placeImgWrap"><img id="placeImg" src="" alt=""><figcaption id="placeCap"></figcaption></figure>
+        <h3 id="placeTitle" style="margin-top:0; color:var(--accent-red);">Select a location above</h3>
+        <p id="mapInfo" style="margin-bottom:0;">Click one of the red coordinate markers to inspect regional archival context.</p>
+      </div>
+    </div>
+    <p style="margin: 8px 0 0; font-size: 12px; color: var(--text-muted); line-height: 1.5;">Interactive regional map created by Gabriel Mascioli</p>
+  </section>
+
+  <section id="debate">
+    <p class="section-label">05 / Critical Analysis</p>
+    <h2>Two Sides of the Nuclear Debate</h2>
+    <p>Official state communication and grassroots activism approached the nuclear threat from fundamentally opposing viewpoints.</p>
+
+    <div class="comparison">
+      <div>
+        <h3>Official State Messaging</h3>
+        <p>Government civil defence communications emphasized individual preparedness, civic duty, and family-level crisis planning.</p>
+        <p><strong>Primary Objective:</strong> To instill calm, provide survival instructions, and maintain public order.</p>
+        <p style="margin-bottom:0;"><em>Key Ideology: Prepare for the inevitable threat.</em></p>
+      </div>
+      <div>
+        <h3>Anti-Nuclear Activism</h3>
+        <p>Peace organizations and public intellectuals challenged nuclear armament and criticized federal defence alignment.</p>
+        <p><strong>Primary Objective:</strong> To provoke public debate, question militarism, and advocate for total disarmament.</p>
+        <p style="margin-bottom:0;"><em>Key Ideology: Abolish the threat entirely.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-section" id="activity">
+    <p class="section-label">06 / Visitor Assessment</p>
+    <h2>Test Your Understanding</h2>
+    <p>Explore your knowledge of the primary historical sources and themes in this exhibition.</p>
+    
+    <div class="quiz-box" id="quizContainer">
+      <h3 id="quizQuestion" style="margin-top:0;">Loading question...</h3>
+      <div id="quizOptions"></div>
+      <p id="quizFeedback" style="font-weight: 500; margin-top: 15px; margin-bottom: 0;"></p>
+      <button id="nextQuestionBtn" class="button" style="display:none; margin-top:20px;" onclick="nextQuestion()">Next Question</button>
+    </div>
+  </section>
+
+  <section class="light-section">
+    <p class="section-label">07 / Conclusion</p>
+    <h2>Who Shapes the Story of a Crisis?</h2>
+    <p><span class="drop-cap">M</span>edia did not merely report on the Cold War; it actively constructed how everyday citizens experienced and understood global tensions. Through pamphlets, broadcasts, and protests, the threat of nuclear conflict penetrated the safety of the suburban home.</p>
+    <p>Official publications urged preparation, while anti-nuclear voices demanded structural political change. Together, these competing perspectives reveal that the home was not a sanctuary isolated from international conflict, but one of the primary sites where the Cold War was lived and contested.</p>
+    <div class="big-idea">The home became more than a place to escape the Cold War. It became one of the places where the Cold War was understood.</div>
+  </section>
+
+  <section class="sources" id="sources">
+    <p class="section-label">08 / Sources & Credits</p>
+    <h2>Archival References & Attributions</h2>
+    <p>This virtual exhibition draws upon public domain records and archival materials provided by Canadian cultural institutions:</p>
+    
+    <p><strong>Library and Archives Canada (LAC)</strong><br>
+    Federal Civil Defence Records, Emergency Measures Organization (EMO) publications, Record Group RG 29. <em>11 Steps to Survival</em> (1961). <a href="https://img1.wsimg.com/blobby/go/47dcac43-edaa-44da-9303-2cfc9286c2ca/downloads/Canada%20Nuclear%20Survival.pdf?ver=1631662254515"  target="_blank" rel="noopener noreferrer" style="color: var(--accent-red); text-decoration: underline;">View 11 Steps to Survival (1961) PDF - Library and Archives Canada, RG 29</a></p>
+
+    <p><strong>The Diefenbunker: Canada's Cold War Museum</strong><br>
+    Historical documentation regarding national continuity planning and underground government headquarters in Carp, Ontario. <a href="https://diefenbunker.ca/" target="_blank">Visit Museum</a></p>
+
+    <p><strong>Canadian War Museum</strong><br>
+    Exhibition collections on Cold War military history, radar networks, and Canadian peace movements. <a href="https://www.warmuseum.ca/" target="_blank">Visit Museum</a></p>
+
+    <p><strong>The Canadian Encyclopedia</strong><br>
+    Overview of Canadian civil defence and nuclear strategy: <a href="https://www.thecanadianencyclopedia.ca/en/article/civil-defence" target="_blank" rel="noopener noreferrer">View "Civil Defence" Site</a></p>
+
+    <p><strong>Visual Artefacts & Licences</strong><br>
+- Civil Defence Shelter Signage (digital vector diagram based on U.S. Department of Defense design): <a href="https://commons.wikimedia.org/wiki/File:United_States_Fallout_Shelter_Sign.svg" target="_blank">View Source</a> (Public Domain)<br>
+- Ekco U245 tube radio, UK, 1955, photo by electromechanic812291: <a href="https://commons.wikimedia.org/wiki/File:Ekco_U245_tube_radio,_UK,_1955.jpg" target="_blank">View Source</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank">CC BY 2.0</a>)<br>
+- Peace / CND symbol, designed by Gerald Holtom, 1958: <a href="https://commons.wikimedia.org/wiki/File:Peace_symbol.svg" target="_blank">View Source</a> (Public Domain)<br>
+- Diefenbunker (Central Emergency Government Headquarters), photo by <a href="https://www.flickr.com/people/archer10/" target="_blank">Dennis Jarvis</a>, 2018: <a href="https://commons.wikimedia.org/wiki/File:DSC01325_-_Central_Emergency_Government_Headquarters_(44662769712).jpg" target="_blank">View Source</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank">CC BY-SA 2.0</a>)<br>
+- Bomb shelter interior, c. 1955, U.S. National Archives (NARA 311-M-23-9): <a href="https://commons.wikimedia.org/wiki/File:Bomb_shelter_NARA_311-M-23-9.jpg" target="_blank">View Source</a> (Public Domain)</p>
+
+    <hr style="border:0; border-top:1px solid var(--border-color); margin: 30px 0;">
+    
+    <p><strong>Creator Attribution:</strong> Developed by Gabriel Mascioli as a virtual companion exhibition inspired by the Owens Art Gallery model.</p>
+    <p style="margin-bottom: 0;"><em>Licensing Note:</em> Archival text, images, and government documents featured on this site are in the public domain or reproduced strictly for non-commercial educational research and historical analysis.</p>
+  </section>
+
+  <footer>
+    Signals in the Suburbs · A Virtual Exhibition Companion on Cold War Canada
+  </footer>
+
+  <script>
+    function showDetails(id) {
+      const element = document.getElementById(id);
+      element.classList.toggle("show");
+    }
+
+    const placeImages = {
+      diefenbunker: {
+        src: "https://commons.wikimedia.org/wiki/Special:FilePath/DSC01325_-_Central_Emergency_Government_Headquarters_(44662769712).jpg?width=1000",
+        alt: "The Diefenbunker in Carp, Ontario",
+        caption: "The Diefenbunker, Carp, Ontario. Photo: Dennis Jarvis, 2018, via Wikimedia Commons."
+      }
+    };
+
+    function showPlace(name, description, imageKey) {
+      document.getElementById("placeTitle").textContent = name;
+      document.getElementById("mapInfo").textContent = description;
+      const wrap = document.getElementById("placeImgWrap");
+      const img = placeImages[imageKey];
+      if (img) {
+        document.getElementById("placeImg").src = img.src;
+        document.getElementById("placeImg").alt = img.alt;
+        document.getElementById("placeCap").innerHTML = img.caption;
+        wrap.style.display = "block";
+      } else {
+        wrap.style.display = "none";
+      }
+    }
+
+    // Multi-Question Quiz Engine
+    const quizData = [
+      {
+        question: "Question 1: What was the primary objective of federal civil defence publications like '11 Steps to Survival' (1961)?",
+        options: [
+          { text: "A. To entertain suburban households with speculative science fiction stories.", correct: false },
+          { text: "B. To encourage household emergency preparedness and assign personal survival responsibilities.", correct: true },
+          { text: "C. To campaign in favour of total international nuclear disarmament.", correct: false }
+        ],
+        explanation: "Correct! Civil defence publications such as '11 Steps to Survival' were designed by the Emergency Measures Organization to instruct families on emergency preparedness and domestic readiness."
+      },
+      {
+        question: "Question 2: What was the main purpose of the Diefenbunker built in Carp, Ontario between 1959 and 1961?",
+        options: [
+          { text: "A. To serve as an underground federal continuity-of-government facility in the event of a nuclear attack.", correct: true },
+          { text: "B. To act as a public fallout shelter and museum open to all Ottawa residents.", correct: false },
+          { text: "C. To house top-secret broadcast studios for CBC television network news.", correct: false }
+        ],
+        explanation: "Correct! The Diefenbunker served as Canada's Central Emergency Government Headquarters, designed to shelter key political and military leaders during a nuclear strike."
+      },
+      {
+        question: "Question 3: How did grassroots peace movements like the Voice of Women (VOW) respond to official civil defence messaging?",
+        options: [
+          { text: "A. By designing better underground concrete bunkers for suburban families.", correct: false },
+          { text: "B. By celebrating government defence alignment and nuclear deterrence.", correct: false },
+          { text: "C. By arguing that civil defence offered a false sense of security and demanding nuclear disarmament instead.", correct: true }
+        ],
+        explanation: "Correct! Anti-nuclear activists and organizations like VOW challenged state civil defence narratives, arguing that basement shelters could not protect against total annihilation and called for peace instead."
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function loadQuiz() {
+      const q = quizData[currentQuestionIndex];
+      document.getElementById("quizQuestion").textContent = q.question;
+      const optionsContainer = document.getElementById("quizOptions");
+      optionsContainer.innerHTML = "";
+      document.getElementById("quizFeedback").textContent = "";
+      document.getElementById("nextQuestionBtn").style.display = "none";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.textContent = opt.text;
+        btn.onclick = () => selectAnswer(opt.correct, q.explanation);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(isCorrect, explanation) {
+      const options = document.querySelectorAll(".quiz-option");
+      options.forEach(btn => btn.disabled = true);
+
+      const feedback = document.getElementById("quizFeedback");
+      if (isCorrect) {
+        score++;
+        feedback.style.color = "#2E6930";
+        feedback.textContent = explanation;
+      } else {
+        feedback.style.color = "#9E4732";
+        feedback.textContent = "Not quite. " + explanation;
+      }
+
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      if (currentQuestionIndex < quizData.length - 1) {
+        nextBtn.textContent = "Next Question";
+        nextBtn.style.display = "block";
+      } else {
+        nextBtn.textContent = `Quiz Complete! You scored ${score}/${quizData.length}. Restart Quiz`;
+        nextBtn.style.display = "block";
+      }
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex >= quizData.length) {
+        currentQuestionIndex = 0;
+        score = 0;
+      }
+      loadQuiz();
+    }
+
+    // Initialize quiz on load
+    window.addEventListener("DOMContentLoaded", () => {
+      loadQuiz();
+    });
+  </script>
+</body>
+</html>
