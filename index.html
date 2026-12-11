@@ -285,18 +285,28 @@
     }
 
     .map-points {
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      flex-wrap: wrap;
-      margin: 25px 0;
+      position: relative;
+      max-width: 800px;
+      margin: 25px auto;
+    }
+
+    .map-points > img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     .map-point-item {
+      position: absolute;
       text-align: center;
+      transform: translate(-50%, -50%);
     }
 
     .map-points button {
+      position: relative;
+      z-index: 1;
+      display: block;
+      margin: 0 auto;
       border-radius: 50%;
       width: 24px;
       height: 24px;
@@ -305,6 +315,47 @@
       border: 2px solid white;
       cursor: pointer;
       box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .map-points button::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border: 2px solid var(--accent-red);
+      border-radius: 50%;
+      animation: map-pin-pulse 1.8s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .map-points button:hover,
+    .map-points button:focus-visible {
+      transform: scale(1.15);
+    }
+
+    .map-point-item small {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 5px;
+      color: var(--text-main);
+      background: rgba(250, 249, 246, 0.9);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    @keyframes map-pin-pulse {
+      0% {
+        transform: scale(0.75);
+        opacity: 0.8;
+      }
+      100% {
+        transform: scale(2);
+        opacity: 0;
+      }
     }
 
     .comparison {
@@ -507,14 +558,15 @@
     <div class="map-box">
       <p style="text-align: center; margin-top:0;"><strong>Interactive Station (Select a Region):</strong></p>
       <div class="map-points">
-        <div class="map-point-item">
-          <button onclick="showPlace('Vancouver, British Columbia', 'As a major Pacific gateway, Vancouver was central to early warning radar networks and civil defence evacuation planning along Canada’s west coast.')" aria-label="Vancouver"></button><br><small>Vancouver</small>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Canada_blank_map.svg?width=1000" alt="Blank outline map of Canada" loading="lazy">
+        <div class="map-point-item" style="top: 72%; left: 16%;">
+          <button onclick="showPlace('Vancouver, British Columbia', 'As a major Pacific gateway, Vancouver was central to early warning radar networks and civil defence evacuation planning along Canada’s west coast.')" aria-label="Vancouver"></button><small>Vancouver</small>
         </div>
-        <div class="map-point-item">
-          <button onclick="showPlace('Winnipeg, Manitoba', 'Centrally located on the Canadian Prairies, Winnipeg served as a key communications hub and shelter-coordination zone during continental defence exercises.')" aria-label="Winnipeg"></button><br><small>Winnipeg</small>
+        <div class="map-point-item" style="top: 76%; left: 46%;">
+          <button onclick="showPlace('Winnipeg, Manitoba', 'Centrally located on the Canadian Prairies, Winnipeg served as a key communications hub and shelter-coordination zone during continental defence exercises.')" aria-label="Winnipeg"></button><small>Winnipeg</small>
         </div>
-        <div class="map-point-item">
-          <button onclick="showPlace('Ottawa & Carp, Ontario', 'The national capital region housed key political institutions alongside the Diefenbunker, serving as the nerve centre for emergency wartime governance.', 'diefenbunker')" aria-label="Ottawa"></button><br><small>Ottawa / Carp</small>
+        <div class="map-point-item" style="top: 81%; left: 68%;">
+          <button onclick="showPlace('Ottawa & Carp, Ontario', 'The national capital region housed key political institutions alongside the Diefenbunker, serving as the nerve centre for emergency wartime governance.', 'diefenbunker')" aria-label="Ottawa"></button><small>Ottawa / Carp</small>
         </div>
       </div>
       <div style="background: white; padding: 25px; border: 1px solid var(--border-color); margin-top: 20px;">
@@ -587,6 +639,7 @@
 
     <p><strong>Visual Artefacts & Licences</strong><br>
 - Civil Defence Shelter Signage (digital vector diagram based on U.S. Department of Defense design): <a href="https://commons.wikimedia.org/wiki/File:United_States_Fallout_Shelter_Sign.svg" target="_blank">View Source</a> (Public Domain)<br>
+- Blank outline map of Canada: <a href="https://commons.wikimedia.org/wiki/File:Canada_blank_map.svg" target="_blank" rel="noopener noreferrer">View Source</a> (Public Domain)<br>
 - Ekco U245 tube radio, UK, 1955, photo by electromechanic812291: <a href="https://commons.wikimedia.org/wiki/File:Ekco_U245_tube_radio,_UK,_1955.jpg" target="_blank">View Source</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank">CC BY 2.0</a>)<br>
 - Peace / CND symbol, designed by Gerald Holtom, 1958: <a href="https://commons.wikimedia.org/wiki/File:Peace_symbol.svg" target="_blank">View Source</a> (Public Domain)<br>
 - Diefenbunker (Central Emergency Government Headquarters), photo by <a href="https://www.flickr.com/people/archer10/" target="_blank">Dennis Jarvis</a>, 2018: <a href="https://commons.wikimedia.org/wiki/File:DSC01325_-_Central_Emergency_Government_Headquarters_(44662769712).jpg" target="_blank">View Source</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank">CC BY-SA 2.0</a>)<br>
